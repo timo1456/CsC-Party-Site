@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Page</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div>
+    <h2>Generate Redeem Code</h2>
+    <form method="POST">
+        <label>Name:</label>
+        <input type="text" name="name" required>
+        <button type="submit">Generate</button>
+    </form>
+
+    {% if success %}
+        <p>Code generated for {{ name }}!</p>
+        <p>Guest ID: {{ guest_id }}</p>
+        <p>Redeem Code: {{ redeem_code }}</p>
+    {% endif %}
+  </div>
+</body>
+</html>

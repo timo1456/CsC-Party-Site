@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your QR Code</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+  <h1>Your Invite QR</h1>
+
+  <p><strong>Redeem Code:</strong> {{ code }}</p>
+
+  <canvas id="qrcode"></canvas><br><br>
+
+  <button onclick="downloadQR()">Download QR Code</button>
+
+  <script>
+    const qrData = JSON.stringify({
+      name: "{{ name }}",
+      id: "{{ guest_id }}"
+    });
+
+    const canvas = document.getElementById('qrcode');
+
+    QRCode.toCanvas(canvas, qrData, function (error) {
+      if (error) console.error(error);
+    });
+
+    function downloadQR() {
+      const image = canvas.toDataURL("image/png").replace("image/png", "image/octet-stream");
+      const link = document.createElement('a');
+      link.download = "{{ code }}.png";
+      link.href = image;
+      link.click();
+    }
+  </script>
+
+  <p><a href="/">← Back to Home</a></p>
+</body>
+</html>
